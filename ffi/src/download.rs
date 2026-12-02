@@ -20,6 +20,8 @@ pub struct DownloadReport {
     pub head: String,
     pub refs: u32,
     pub seconds: f64,
+    /// False when an update found nothing new on the branch being read.
+    pub changed: bool,
 }
 
 /// A download of one repository. [`Download::run`] blocks, so call it off the
@@ -51,6 +53,23 @@ impl Download {
             head: done.head,
             refs: done.refs as u32,
             seconds: started.elapsed().as_secs_f64(),
+            changed: done.changed,
+        })
+    }
+
+    /// Bring a repository made by [`Download::run`] up to date, fetching only
+    /// what is new. `repo` is its folder.
+    pub fn update(&self, repo: String, token: Option<String>) -> Res<DownloadReport> {
+        let started = Instant::now();
+        let done = self
+            .inner
+            .update(std::path::Path::new(&repo), token.as_deref())
+            .map_err(failed)?;
+        Ok(DownloadReport {
+            head: done.head,
+            refs: done.refs as u32,
+            seconds: started.elapsed().as_secs_f64(),
+            changed: done.changed,
         })
     }
 

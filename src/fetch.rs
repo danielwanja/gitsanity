@@ -40,6 +40,32 @@ pub struct Task {
 pub struct Outcome {
     pub head: String,
     pub refs: usize,
+    /// False when an update found the branch being read where it already was.
+    pub changed: bool,
+}
+
+/// Answers a server's request for credentials with an access token, as the
+/// password of the user `oauth2` (what GitLab and GitHub both accept). Nothing
+/// is stored, so there is nothing to approve or erase afterwards.
+fn token_credentials(
+    token: String,
+) -> impl FnMut(
+    gix::credentials::helper::Action,
+) -> gix::Result<Option<gix::credentials::protocol::Outcome>> {
+    move |action| {
+        use gix::credentials::helper::Action;
+        Ok(match action {
+            Action::Get(context) => Some(gix::credentials::protocol::Outcome {
+                identity: gix::sec::identity::Account {
+                    username: "oauth2".into(),
+                    password: token.clone(),
+                    oauth_refresh_token: None,
+                },
+                next: context.into(),
+            }),
+            Action::Store(_) | Action::Erase(_) => None,
+        })
+    }
 }
 
 /// A download that can be watched and stopped from another thread.
@@ -102,22 +128,7 @@ impl Download {
         if let Some(token) = token.filter(|t| !t.is_empty()) {
             let token = token.to_owned();
             prepare = prepare.configure_connection(move |connection| {
-                let token = token.clone();
-                connection.set_credentials(move |action| {
-                    use gix::credentials::helper::Action;
-                    Ok(match action {
-                        Action::Get(context) => Some(gix::credentials::protocol::Outcome {
-                            identity: gix::sec::identity::Account {
-                                username: "oauth2".into(),
-                                password: token.clone(),
-                                oauth_refresh_token: None,
-                            },
-                            next: context.into(),
-                        }),
-                        // Nothing is stored, so there is nothing to approve or erase.
-                        Action::Store(_) | Action::Erase(_) => None,
-                    })
-                });
+                connection.set_credentials(token_credentials(token.clone()));
                 Ok(())
             });
         }
@@ -137,6 +148,60 @@ impl Download {
         Ok(Outcome {
             head,
             refs: outcome.ref_map.mappings.len(),
+            changed: true,
+        })
+    }
+
+    /// Bring a repository downloaded by [`Download::run`] up to date: fetch
+    /// what its server has that it does not, and move its branches and tags to
+    /// where the server's are. Only the new objects travel.
+    pub fn update(&self, repo: &Path, token: Option<&str>) -> Result<Outcome> {
+        use gix::remote::Direction;
+        ignore_broken_pipes();
+        let repo =
+            gix::open(repo).with_context(|| format!("{} is not a repository", repo.display()))?;
+        let before = repo.head_id().ok().map(|id| id.detach());
+        // A download keeps the server's address but no rule for what to
+        // fetch, so say it here: every branch and tag, moved even when the
+        // server rewrote them.
+        let remote = repo
+            .find_default_remote(Direction::Fetch)
+            .context("the repository does not say where it came from")??
+            .with_refspecs(
+                ["+refs/heads/*:refs/heads/*", "+refs/tags/*:refs/tags/*"],
+                Direction::Fetch,
+            )?;
+        let url = remote
+            .url(Direction::Fetch)
+            .map(|u| u.to_bstring().to_string())
+            .unwrap_or_default();
+        let failed = |e: anyhow::Error| {
+            if self.cancelled() {
+                anyhow::anyhow!("update cancelled")
+            } else {
+                e.context(format!("could not update from {url}"))
+            }
+        };
+        let mut connection = remote
+            .connect(Direction::Fetch)
+            .map_err(|e| failed(e.into()))?;
+        if let Some(token) = token.filter(|t| !t.is_empty()) {
+            connection.set_credentials(token_credentials(token.to_owned()));
+        }
+        let mut progress = self.root.add_child("update");
+        let outcome = connection
+            .prepare_fetch(&mut progress, Default::default())
+            .map_err(|e| failed(e.into()))?
+            .receive(&mut progress, &self.interrupt)
+            .map_err(|e| failed(e.into()))?;
+        let head = repo
+            .head_id()
+            .context("the repository has no commits")?
+            .detach();
+        Ok(Outcome {
+            head: head.to_hex().to_string(),
+            refs: outcome.ref_map.mappings.len(),
+            changed: before != Some(head),
         })
     }
 }
@@ -198,6 +263,33 @@ mod tests {
 
         // The destination must be new: a second download there is refused.
         assert!(Download::new().run(&url, &dest, None).is_err());
+
+        // Nothing new on the server: an update says so and changes nothing.
+        let same = Download::new().update(&dest, None).unwrap();
+        assert!(!same.changed);
+        assert_eq!(same.head, done.head);
+
+        // Two more commits and a tag arrive with the next update.
+        for n in 4..=5 {
+            std::fs::write(d.join("a.txt"), "line\n".repeat(n)).unwrap();
+            git(d, &["add", "."]);
+            git(d, &["commit", "-q", "-m", &format!("change {n}")]);
+        }
+        git(d, &["tag", "v1"]);
+        let newer = Download::new().update(&dest, None).unwrap();
+        assert!(newer.changed);
+        assert_ne!(newer.head, done.head);
+        let info = crate::store::open(&dest, None).unwrap();
+        let (store, _) =
+            crate::store::index(&info, &crate::git::Progress::default(), true, |_| {}).unwrap();
+        assert_eq!(store.len(), 5);
+        assert!(info.refs().iter().any(|r| r.name == "v1"));
+
+        // History rewritten on the server is followed, not refused.
+        git(d, &["reset", "-q", "--hard", "HEAD~2"]);
+        let rewound = Download::new().update(&dest, None).unwrap();
+        assert!(rewound.changed);
+        assert_eq!(rewound.head, done.head);
     }
 
     #[test]
