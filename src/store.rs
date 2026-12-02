@@ -565,7 +565,9 @@ pub struct Timings {
 
 #[derive(Clone)]
 pub struct RepoInfo {
-    pub repo: gix::ThreadSafeRepository,
+    /// The repository on disk. None for an archive: an index opened on its
+    /// own, after the repository it was made from has been deleted.
+    pub repo: Option<gix::ThreadSafeRepository>,
     pub git_dir: PathBuf,
     pub workdir: PathBuf,
     /// Full name of the ref being analysed (`refs/heads/main`), or None for HEAD.
@@ -617,7 +619,7 @@ pub fn open(path: &Path, spec: Option<&str>) -> Result<RepoInfo> {
         .map(absolute)
         .unwrap_or_else(|| git_dir.clone());
     Ok(RepoInfo {
-        repo: repo.into_sync(),
+        repo: Some(repo.into_sync()),
         git_dir,
         workdir,
         spec: spec.map(str::to_owned),
@@ -634,10 +636,27 @@ impl RepoInfo {
         self
     }
 
-    /// Message body (everything after the subject) of a commit.
+    /// The repository for this thread, if there is one on disk.
+    pub fn local(&self) -> Option<gix::Repository> {
+        self.repo
+            .as_ref()
+            .map(gix::ThreadSafeRepository::to_thread_local)
+    }
+
+    /// Branches, tags and remote branches; none for an archive.
+    pub fn refs(&self) -> Vec<RefRow> {
+        self.local()
+            .map(|repo| list_refs(&repo))
+            .unwrap_or_default()
+    }
+
+    /// Message body (everything after the subject) of a commit. Empty for an
+    /// archive, which keeps subjects only.
     pub fn commit_body(&self, oid: &[u8; 20]) -> String {
         use gix::objs::Find;
-        let repo = self.repo.to_thread_local();
+        let Some(repo) = self.local() else {
+            return String::new();
+        };
         let mut buf = Vec::new();
         match repo.objects.try_find(&ObjectId::from(*oid), &mut buf) {
             Ok(Some(data)) => git::message_body(data.data),
@@ -647,7 +666,7 @@ impl RepoInfo {
 
     /// Where the ref points now; differs from `head` once someone commits or pulls.
     pub fn current_tip(&self) -> Option<ObjectId> {
-        resolve(&self.repo.to_thread_local(), self.spec.as_deref())
+        resolve(&self.local()?, self.spec.as_deref())
             .ok()
             .map(|(id, _)| id)
     }
@@ -757,8 +776,12 @@ pub fn index(
     with_lines: bool,
     mut publish: impl FnMut(Arc<Store>),
 ) -> Result<(Arc<Store>, Timings)> {
+    let repo = info
+        .repo
+        .as_ref()
+        .context("the repository is no longer on this device; only its index was kept")?;
     let t = Instant::now();
-    let raw = git::walk(&info.repo, &[info.head], progress);
+    let raw = git::walk(repo, &[info.head], progress);
     let walk = t.elapsed().as_secs_f64();
 
     let t = Instant::now();
@@ -772,7 +795,7 @@ pub fn index(
         .diff_total
         .store(jobs.len() as u64, Ordering::Relaxed);
     progress.phase.store(git::PHASE_DIFF, Ordering::Relaxed);
-    let chunks = git::tree_diff(&info.repo, &jobs, progress);
+    let chunks = git::tree_diff(repo, &jobs, progress);
     let diff = t.elapsed().as_secs_f64();
     drop(jobs);
 
@@ -791,15 +814,7 @@ pub fn index(
         let ChangeBlobs {
             old, new, kinds, ..
         } = &mut blobs;
-        git::line_stats(
-            &info.repo,
-            old,
-            new,
-            kinds,
-            &mut added,
-            &mut removed,
-            progress,
-        );
+        git::line_stats(repo, old, new, kinds, &mut added, &mut removed, progress);
         store.apply_lines(&blobs, &added, &removed);
     }
     let lines = t.elapsed().as_secs_f64();
@@ -834,7 +849,8 @@ pub fn release_memory() {
 
 // --------------------------------------------------------------------- cache
 
-fn cache_path(info: &RepoInfo) -> Option<PathBuf> {
+/// Where the index of this repository and ref is (or would be) saved.
+pub fn cache_path(info: &RepoInfo) -> Option<PathBuf> {
     use etcetera::BaseStrategy;
     let base = match &info.cache_dir {
         Some(dir) => dir.clone(),
@@ -879,9 +895,15 @@ fn cache_codec() -> impl bincode::Options {
 /// A finished index for exactly this commit, if one was saved earlier. Any
 /// file that is missing, damaged or from another version just means "no cache".
 pub fn load_cache(info: &RepoInfo) -> Option<Store> {
+    let store = read_index(&cache_path(info)?)?;
+    (store.head == info.head.as_bytes()).then_some(store)
+}
+
+/// A finished index read from `path`, whatever commit it was made at.
+fn read_index(path: &Path) -> Option<Store> {
     use bincode::Options;
     use std::io::Read;
-    let file = std::fs::File::open(cache_path(info)?).ok()?;
+    let file = std::fs::File::open(path).ok()?;
     let mut reader = std::io::BufReader::with_capacity(1 << 20, zstd::Decoder::new(file).ok()?);
     let mut header = [0u8; 8];
     reader.read_exact(&mut header).ok()?;
@@ -889,8 +911,31 @@ pub fn load_cache(info: &RepoInfo) -> Option<Store> {
         return None;
     }
     let store: Store = cache_codec().deserialize_from(reader).ok()?;
-    (store.version == VERSION && store.head == info.head.as_bytes() && store.stage == Stage::Lines)
-        .then_some(store)
+    (store.version == VERSION && store.stage == Stage::Lines).then_some(store)
+}
+
+/// Open an index on its own, as an archive of a repository that is no longer
+/// on disk: a phone keeps the few megabytes of index and deletes the download.
+/// Everything computed from the index works; what needs the repository does
+/// not (reading again, other branches, tags, commit message bodies).
+pub fn open_archive(index_file: &Path, name: &str) -> Result<(RepoInfo, Store)> {
+    let store = read_index(index_file).with_context(|| {
+        format!(
+            "{} is not an index this version can read",
+            index_file.display()
+        )
+    })?;
+    let dir = index_file.parent().unwrap_or(Path::new(".")).to_owned();
+    let info = RepoInfo {
+        repo: None,
+        workdir: dir.join(name),
+        git_dir: dir.clone(),
+        spec: None,
+        head: ObjectId::from(store.head),
+        ref_name: store.ref_name.clone(),
+        cache_dir: Some(dir),
+    };
+    Ok((info, store))
 }
 
 pub fn save_cache(info: &RepoInfo, store: &Store) -> Result<PathBuf> {
@@ -1078,7 +1123,7 @@ mod tests {
         let tmp = fixture();
         git(tmp.path(), "", &["tag", "v1", "side"]);
         let info = open(tmp.path(), None).unwrap();
-        let refs = list_refs(&info.repo.to_thread_local());
+        let refs = info.refs();
         let mut names: Vec<(&str, RefKind)> =
             refs.iter().map(|r| (r.name.as_str(), r.kind)).collect();
         names.sort_by_key(|n| n.0);
@@ -1158,6 +1203,44 @@ mod tests {
             .unwrap()
             .with_cache_dir(cache.path().to_owned());
         assert!(load_cache(&moved).is_none());
+    }
+
+    #[test]
+    fn an_index_opens_as_an_archive_after_its_repository_is_gone() {
+        let tmp = fixture();
+        let cache = tempfile::tempdir().unwrap();
+        let info = open(tmp.path(), None)
+            .unwrap()
+            .with_cache_dir(cache.path().to_owned());
+        let (s, _) = index(&info, &Progress::default(), true, |_| {}).unwrap();
+        let saved = save_cache(&info, &s).unwrap();
+        assert_eq!(cache_path(&info).as_deref(), Some(saved.as_path()));
+
+        // Keep the index under a name of our choosing and delete the repository.
+        let kept = cache.path().join("kept.gsx2");
+        std::fs::copy(&saved, &kept).unwrap();
+        drop(info);
+        drop(tmp);
+
+        let (archive, back) = open_archive(&kept, "fixture").unwrap();
+        assert!(archive.repo.is_none());
+        assert_eq!(archive.ref_name, "main");
+        assert_eq!(archive.head.as_bytes(), s.head);
+        assert_eq!(archive.workdir.file_name().unwrap(), "fixture");
+        assert_eq!(
+            (back.len(), &back.subjects, &back.c_add, &back.c_del),
+            (s.len(), &s.subjects, &s.c_add, &s.c_del)
+        );
+        // What needs the repository answers with nothing instead of failing.
+        assert!(archive.refs().is_empty());
+        assert!(archive.current_tip().is_none());
+        assert_eq!(archive.commit_body(&back.oid[0]), "");
+        let again = index(&archive, &Progress::default(), true, |_| {});
+        assert!(again.is_err(), "an archive cannot be read again");
+
+        // A file that is not an index is refused with a message.
+        std::fs::write(&kept, b"not an index").unwrap();
+        assert!(open_archive(&kept, "fixture").is_err());
     }
 
     #[test]

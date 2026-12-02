@@ -16,6 +16,7 @@ use gitsanity::query::{self, Filter};
 use gitsanity::store::{self, COMMIT_TYPES, RefKind, RepoInfo, Stage, Store};
 use gitsanity::time::{Bounds, Bucket, Buckets, Clock, Preset, Window};
 
+mod download;
 mod extras;
 mod insight;
 
@@ -40,7 +41,7 @@ pub(crate) fn failed(e: impl std::fmt::Display) -> EngineError {
     EngineError::Failed(format!("{e:#}"))
 }
 
-type Res<T> = Result<T, EngineError>;
+pub(crate) type Res<T> = Result<T, EngineError>;
 
 // ------------------------------------------------------------------ records
 
@@ -558,6 +559,41 @@ impl Repo {
         }))
     }
 
+    /// Open an index on its own, with no repository: what a phone keeps after
+    /// it has deleted the download. `name` is what to call it. Everything that
+    /// is computed from the index works; tags, other branches and commit
+    /// message bodies need the repository and come back empty.
+    #[uniffi::constructor]
+    pub fn open_archive(index_path: String, name: String) -> Res<Arc<Self>> {
+        let (info, loaded) =
+            store::open_archive(std::path::Path::new(&index_path), &name).map_err(failed)?;
+        let progress = Progress::default();
+        progress.phase.store(git::PHASE_DONE, Ordering::Relaxed);
+        Ok(Arc::new(Repo {
+            info: RwLock::new(info),
+            progress: RwLock::new(Arc::new(progress)),
+            store: RwLock::new(Some(Arc::new(loaded))),
+            cached: Mutex::new(None),
+            graph: Mutex::new(None),
+            release: Mutex::new(None),
+            owned: Mutex::new(None),
+        }))
+    }
+
+    /// False for an archive: there is only the index, no repository to read again.
+    pub fn has_repository(&self) -> bool {
+        self.info.read().expect("poisoned").repo.is_some()
+    }
+
+    /// The file the index of this repository and ref is saved in, once
+    /// [`Repo::index`] has finished. Copy it to keep it as an archive.
+    pub fn index_file(&self) -> Option<String> {
+        let info = self.info.read().expect("poisoned");
+        store::cache_path(&info)
+            .filter(|p| p.exists())
+            .map(|p| p.to_string_lossy().into_owned())
+    }
+
     pub fn info(&self) -> RepoSummary {
         let info = self.info.read().expect("poisoned");
         RepoSummary {
@@ -586,6 +622,14 @@ impl Repo {
             }
             info.clone()
         };
+        // An archive is its index: already loaded, and nothing to read again.
+        if info.repo.is_none() {
+            return Ok(IndexReport {
+                commits: self.loaded()?.len() as u64,
+                from_cache: true,
+                seconds: started.elapsed().as_secs_f64(),
+            });
+        }
         let progress = Arc::new(Progress::default());
         *self.progress.write().expect("poisoned") = progress.clone();
 
@@ -844,7 +888,7 @@ impl Repo {
     /// Branches, tags and remote branches, most recently active first.
     pub fn refs(&self) -> Vec<RefInfo> {
         let info = self.info.read().expect("poisoned");
-        store::list_refs(&info.repo.to_thread_local())
+        info.refs()
             .into_iter()
             .map(|r| RefInfo {
                 kind: match r.kind {
@@ -891,7 +935,7 @@ impl Repo {
         let rows = graph.rows(&store, start as usize, count as usize);
         // Refs that sit on a visible commit become its labels.
         let info = self.info.read().expect("poisoned");
-        let refs = store::list_refs(&info.repo.to_thread_local());
+        let refs = info.refs();
         let labelled: Vec<(usize, &str)> = refs
             .iter()
             .filter_map(|r| {
