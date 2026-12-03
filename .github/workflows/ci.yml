@@ -23,3 +23,8 @@ jobs:
       - run: cargo fmt --check
       - run: cargo clippy --all-targets -- -D warnings
       - run: cargo test
+      # The download code is behind a feature the terminal app does not use.
+      - run: cargo clippy --all-targets --features clone -- -D warnings
+      - run: cargo test --features clone
+      # The Swift bindings are a crate of their own, outside the workspace.
+      - run: cargo clippy --manifest-path ffi/Cargo.toml -- -D warnings
