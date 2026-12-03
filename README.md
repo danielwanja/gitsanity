@@ -104,6 +104,29 @@ cargo run --release -- snapshot <repo> --tab activity --range 1Y            # te
 cargo run --release -- snapshot <repo> --tab overview --html overview.html  # with colours
 ```
 
+## As a library
+
+The terminal app is a thin layer over a library, and the Mac app and the
+phone and tablet app (a prototype) use the same library through Swift
+bindings in [`ffi/`](ffi), a crate of its own outside the workspace.
+
+One part of the library is behind a feature the terminal app does not turn
+on, so its binary carries no network code:
+
+- `clone` downloads a repository over HTTPS as a bare repository, with no git
+  program, and later fetches only what is new. An access token, if given, is
+  sent as credentials and never written to the repository.
+
+The library can also open a saved index on its own (`store::open_archive`),
+after the repository it was made from has been deleted. Everything computed
+from the index still works; tags, other branches and commit message bodies
+need the repository.
+
+```bash
+cargo test --features clone
+cargo clippy --manifest-path ffi/Cargo.toml
+```
+
 ## Releasing
 
 Releases are built by [`cargo-dist`](https://github.com/axodotdev/cargo-dist)
