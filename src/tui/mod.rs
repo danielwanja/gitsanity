@@ -157,7 +157,7 @@ impl App {
             picker: String::new(),
             picker_sel: 0,
             sel: [0; 6],
-            refs: store::list_refs(&info.repo.to_thread_local()),
+            refs: info.refs(),
             ref_kind: None,
             ref_filter: String::new(),
             stale_only: false,
@@ -169,7 +169,7 @@ impl App {
             summary_ms: 0.0,
             detail: None,
             body: None,
-            repo: info.repo.to_thread_local(),
+            repo: info.local().expect("the terminal app opens a repository"),
             chart_width: 120,
             dirty: true,
             hits: Vec::new(),
@@ -180,7 +180,7 @@ impl App {
     /// Point the app at another ref of the same repository; data follows from the loader.
     pub fn rebind(&mut self, info: &RepoInfo, progress: Arc<Progress>) {
         self.ref_name = info.ref_name.clone();
-        self.repo = info.repo.to_thread_local();
+        self.repo = info.local().expect("the terminal app opens a repository");
         self.progress = progress;
         self.store = None;
         self.summary = None;

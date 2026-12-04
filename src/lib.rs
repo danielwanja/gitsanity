@@ -3,6 +3,8 @@
 //! from those. Shared by the terminal app (this crate's binary) and, through
 //! `ffi/`, by the Mac app.
 
+#[cfg(feature = "clone")]
+pub mod fetch;
 pub mod git;
 pub mod graph;
 pub mod insight;

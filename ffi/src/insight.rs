@@ -449,7 +449,7 @@ impl Repo {
         let store = self.loaded()?;
         let tags: Vec<store::RefRow> = {
             let info = self.info.read().expect("poisoned");
-            store::list_refs(&info.repo.to_thread_local())
+            info.refs()
                 .into_iter()
                 .filter(|r| matches!(r.kind, RefKind::Tag))
                 .collect()

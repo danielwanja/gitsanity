@@ -19,7 +19,7 @@ name = "uniffi-bindgen"
 path = "uniffi-bindgen.rs"
 
 [dependencies]
-gitsanity = { path = "..", default-features = false }
+gitsanity = { path = "..", default-features = false, features = ["clone"] }
 uniffi = { version = "0.32", features = ["cli"] }
 
 [profile.release]
