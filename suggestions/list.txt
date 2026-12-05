@@ -1,0 +1,180 @@
+# Repositories the Gitsanity app for iPhone and iPad suggests under
+# Add Repository, by category. This file is kept by hand; suggestions.json
+# is written from it:
+#
+#     python3 suggestions/update.py
+#
+# The app reads suggestions.json from this repository's main branch each time
+# it starts, so a change is live once it is merged: no new version of the app.
+# A copy is built into the app for when GitHub cannot be reached.
+#
+# A category is a title in brackets, followed by its repositories as
+# owner/name, in the order they are shown. Mind the size: it is a phone.
+
+[AI: Models and Inference]
+ollama/ollama
+huggingface/transformers
+ggml-org/llama.cpp
+Comfy-Org/ComfyUI
+vllm-project/vllm
+openai/whisper
+ml-explore/mlx
+tinygrad/tinygrad
+scikit-learn/scikit-learn
+karpathy/nanoGPT
+
+[AI: Agents and Tools]
+anthropics/claude-code
+openai/codex
+google-gemini/gemini-cli
+anomalyco/opencode
+cline/cline
+OpenHands/OpenHands
+Aider-AI/aider
+modelcontextprotocol/servers
+langchain-ai/langchain
+vercel/ai
+
+[Languages]
+swiftlang/swift
+rust-lang/rust
+microsoft/TypeScript
+golang/go
+python/cpython
+ruby/ruby
+php/php-src
+JuliaLang/julia
+elixir-lang/elixir
+gleam-lang/gleam
+
+[Web Frameworks]
+react/react
+vuejs/core
+angular/angular
+sveltejs/svelte
+solidjs/solid
+preactjs/preact
+QwikDev/qwik
+lit/lit
+bigskysoftware/htmx
+alpinejs/alpine
+
+[UI Components]
+shadcn-ui/ui
+mui/material-ui
+mantinedev/mantine
+ant-design/ant-design
+chakra-ui/chakra-ui
+radix-ui/primitives
+mui/base-ui
+tailwindlabs/tailwindcss
+vuetifyjs/vuetify
+angular/components
+
+[Full-Stack Frameworks]
+rails/rails
+phoenixframework/phoenix
+vercel/next.js
+django/django
+laravel/framework
+nuxt/nuxt
+sveltejs/kit
+withastro/astro
+remix-run/react-router
+TanStack/router
+
+[Backend and API Frameworks]
+nestjs/nest
+fastapi/fastapi
+expressjs/express
+fastify/fastify
+honojs/hono
+pallets/flask
+gin-gonic/gin
+tokio-rs/axum
+actix/actix-web
+vapor/vapor
+
+[ORMs and Data Access]
+prisma/orm
+drizzle-team/drizzle-orm
+typeorm/typeorm
+kysely-org/kysely
+mikro-orm/mikro-orm
+diesel-rs/diesel
+SeaQL/sea-orm
+transact-rs/sqlx
+sqlalchemy/sqlalchemy
+elixir-ecto/ecto
+
+[Databases]
+postgres/postgres
+sqlite/sqlite
+redis/redis
+valkey-io/valkey
+duckdb/duckdb
+tursodatabase/turso
+surrealdb/surrealdb
+qdrant/qdrant
+tigerbeetle/tigerbeetle
+pgvector/pgvector
+
+[Developer Tools]
+git/git
+jj-vcs/jj
+GitoxideLabs/gitoxide
+jesseduffield/lazygit
+neovim/neovim
+zed-industries/zed
+ghostty-org/ghostty
+astral-sh/uv
+vitejs/vite
+BurntSushi/ripgrep
+
+[Swift and Apple]
+apple/container
+apple/containerization
+swiftlang/swift-package-manager
+swiftlang/swift-syntax
+swiftlang/swift-testing
+apple/swift-nio
+apple/swift-collections
+pointfreeco/swift-composable-architecture
+Alamofire/Alamofire
+sparkle-project/Sparkle
+
+[Infrastructure]
+kubernetes/kubernetes
+moby/moby
+containerd/containerd
+hashicorp/terraform
+opentofu/opentofu
+caddyserver/caddy
+traefik/traefik
+nginx/nginx
+prometheus/prometheus
+basecamp/kamal
+
+[Mobile and Desktop Apps]
+flutter/flutter
+react/react-native
+electron/electron
+tauri-apps/tauri
+ionic-team/capacitor
+JetBrains/compose-multiplatform
+slint-ui/slint
+NativeScript/NativeScript
+wailsapp/wails
+DioxusLabs/dioxus
+
+[Long Histories]
+curl/curl
+vim/vim
+ffmpeg/ffmpeg
+openssl/openssl
+apache/httpd
+bitcoin/bitcoin
+jquery/jquery
+tmux/tmux
+emacs-mirror/emacs
+chrislgarry/Apollo-11

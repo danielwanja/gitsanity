@@ -127,6 +127,24 @@ cargo test --features clone
 cargo clippy --manifest-path ffi/Cargo.toml
 ```
 
+## Suggestions for the phone app
+
+[`suggestions/`](suggestions) is not part of the engine. It holds the
+repositories the phone and tablet app suggests under Add Repository, by
+category. The app reads `suggestions.json` from this repository's main branch
+each time it starts, so the list changes when a change here is merged, without
+a new version of the app.
+
+`list.txt` is kept by hand. `suggestions.json` is written from it, with each
+repository's description, size and stars as GitHub gives them that day:
+
+```bash
+python3 suggestions/update.py
+```
+
+It needs the GitHub CLI, signed in, and says which repositories have moved,
+are archived, or are large for a phone.
+
 ## Releasing
 
 Releases are built by [`cargo-dist`](https://github.com/axodotdev/cargo-dist)
