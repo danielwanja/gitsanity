@@ -1,0 +1,1070 @@
+{
+  "format": 1,
+  "updated": "2026-12-05",
+  "categories": [
+    {
+      "id": "ai-models-and-inference",
+      "title": "AI: Models and Inference",
+      "repositories": [
+        {
+          "id": 658928958,
+          "name": "ollama/ollama",
+          "summary": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
+          "sizeKB": 99520,
+          "stars": 189167
+        },
+        {
+          "id": 155220641,
+          "name": "huggingface/transformers",
+          "summary": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training.",
+          "sizeKB": 590212,
+          "stars": 169635
+        },
+        {
+          "id": 612354784,
+          "name": "ggml-org/llama.cpp",
+          "summary": "LLM inference in C/C++",
+          "sizeKB": 540730,
+          "stars": 137350
+        },
+        {
+          "id": 589831718,
+          "name": "Comfy-Org/ComfyUI",
+          "summary": "The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. The fastest local inference engine in the world.",
+          "sizeKB": 109726,
+          "stars": 150003
+        },
+        {
+          "id": 599547518,
+          "name": "vllm-project/vllm",
+          "summary": "A high-throughput and memory-efficient inference and serving engine for LLMs",
+          "sizeKB": 404327,
+          "stars": 98232
+        },
+        {
+          "id": 537603333,
+          "name": "openai/whisper",
+          "summary": "Robust Speech Recognition via Large-Scale Weak Supervision",
+          "sizeKB": 12797,
+          "stars": 114197
+        },
+        {
+          "id": 724854743,
+          "name": "ml-explore/mlx",
+          "summary": "MLX: An array framework for Apple silicon",
+          "sizeKB": 72236,
+          "stars": 29378
+        },
+        {
+          "id": 305144746,
+          "name": "tinygrad/tinygrad",
+          "summary": "You like pytorch? You like micrograd? You love tinygrad! ❤️",
+          "sizeKB": 142482,
+          "stars": 34141
+        },
+        {
+          "id": 843222,
+          "name": "scikit-learn/scikit-learn",
+          "summary": "scikit-learn: machine learning in Python",
+          "sizeKB": 188643,
+          "stars": 68485
+        },
+        {
+          "id": 582822129,
+          "name": "karpathy/nanoGPT",
+          "summary": "The simplest, fastest repository for training/finetuning medium-sized GPTs.",
+          "sizeKB": 981,
+          "stars": 65348
+        }
+      ]
+    },
+    {
+      "id": "ai-agents-and-tools",
+      "title": "AI: Agents and Tools",
+      "repositories": [
+        {
+          "id": 937253475,
+          "name": "anthropics/claude-code",
+          "summary": "Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining complex code, and handling git workflows - all through natural language commands.",
+          "sizeKB": 37167,
+          "stars": 158154
+        },
+        {
+          "id": 965415649,
+          "name": "openai/codex",
+          "summary": "Lightweight coding agent that runs in your terminal",
+          "sizeKB": 794969,
+          "stars": 137364
+        },
+        {
+          "id": 968197216,
+          "name": "google-gemini/gemini-cli",
+          "summary": "An open-source AI agent that brings the power of Gemini directly into your terminal.",
+          "sizeKB": 106344,
+          "stars": 109634
+        },
+        {
+          "id": 975734319,
+          "name": "anomalyco/opencode",
+          "summary": "The open source coding agent.",
+          "sizeKB": 798138,
+          "stars": 231113
+        },
+        {
+          "id": 824874689,
+          "name": "cline/cline",
+          "summary": "Autonomous coding agent as an SDK, IDE extension, or CLI assistant.",
+          "sizeKB": 639477,
+          "stars": 72072
+        },
+        {
+          "id": 771302083,
+          "name": "OpenHands/OpenHands",
+          "summary": "🙌 OpenHands: AI-Driven Development",
+          "sizeKB": 734415,
+          "stars": 94915
+        },
+        {
+          "id": 638629097,
+          "name": "Aider-AI/aider",
+          "summary": "aider is AI pair programming in your terminal",
+          "sizeKB": 140356,
+          "stars": 50371
+        },
+        {
+          "id": 890668799,
+          "name": "modelcontextprotocol/servers",
+          "summary": "Model Context Protocol Reference Servers",
+          "sizeKB": 35838,
+          "stars": 92547
+        },
+        {
+          "id": 552661142,
+          "name": "langchain-ai/langchain",
+          "summary": "The agent engineering platform.",
+          "sizeKB": 644493,
+          "stars": 150404
+        },
+        {
+          "id": 644461337,
+          "name": "vercel/ai",
+          "summary": "The AI Toolkit for TypeScript. From the creators of Next.js, the AI SDK is a free open-source library for building AI-powered applications and agents",
+          "sizeKB": 497990,
+          "stars": 28377
+        }
+      ]
+    },
+    {
+      "id": "languages",
+      "title": "Languages",
+      "repositories": [
+        {
+          "id": 44838949,
+          "name": "swiftlang/swift",
+          "summary": "The Swift Programming Language",
+          "sizeKB": 1428438,
+          "stars": 70673
+        },
+        {
+          "id": 724712,
+          "name": "rust-lang/rust",
+          "summary": "Empowering everyone to build reliable and efficient software.",
+          "sizeKB": 1072351,
+          "stars": 122349
+        },
+        {
+          "id": 20929025,
+          "name": "microsoft/TypeScript",
+          "summary": "TypeScript is a superset of JavaScript that compiles to clean JavaScript output.",
+          "sizeKB": 2938324,
+          "stars": 111998
+        },
+        {
+          "id": 23096959,
+          "name": "golang/go",
+          "summary": "The Go programming language",
+          "sizeKB": 482716,
+          "stars": 139476
+        },
+        {
+          "id": 81598961,
+          "name": "python/cpython",
+          "summary": "The Python programming language",
+          "sizeKB": 922020,
+          "stars": 77942
+        },
+        {
+          "id": 538746,
+          "name": "ruby/ruby",
+          "summary": "The Ruby Programming Language",
+          "sizeKB": 427371,
+          "stars": 23896
+        },
+        {
+          "id": 1903522,
+          "name": "php/php-src",
+          "summary": "The PHP Interpreter",
+          "sizeKB": 696677,
+          "stars": 41888
+        },
+        {
+          "id": 1644196,
+          "name": "JuliaLang/julia",
+          "summary": "The Julia Programming Language",
+          "sizeKB": 402597,
+          "stars": 49323
+        },
+        {
+          "id": 1234714,
+          "name": "elixir-lang/elixir",
+          "summary": "Simple from zero to scale",
+          "sizeKB": 75125,
+          "stars": 26854
+        },
+        {
+          "id": 62341543,
+          "name": "gleam-lang/gleam",
+          "summary": "⭐️ A friendly language for building type-safe, scalable systems!",
+          "sizeKB": 31283,
+          "stars": 22189
+        }
+      ]
+    },
+    {
+      "id": "web-frameworks",
+      "title": "Web Frameworks",
+      "repositories": [
+        {
+          "id": 10270250,
+          "name": "react/react",
+          "summary": "The library for web and native user interfaces.",
+          "sizeKB": 1162986,
+          "stars": 252413
+        },
+        {
+          "id": 137078487,
+          "name": "vuejs/core",
+          "summary": "🖖 Vue.js is a progressive, incrementally-adoptable JavaScript framework for building UI on the web.",
+          "sizeKB": 50054,
+          "stars": 55280
+        },
+        {
+          "id": 24195339,
+          "name": "angular/angular",
+          "summary": "Deliver web apps with confidence 🚀",
+          "sizeKB": 679199,
+          "stars": 101723
+        },
+        {
+          "id": 74293321,
+          "name": "sveltejs/svelte",
+          "summary": "web development for the rest of us",
+          "sizeKB": 126918,
+          "stars": 90241
+        },
+        {
+          "id": 130884470,
+          "name": "solidjs/solid",
+          "summary": "A declarative, efficient, and flexible JavaScript library for building user interfaces.",
+          "sizeKB": 48010,
+          "stars": 37107
+        },
+        {
+          "id": 42283287,
+          "name": "preactjs/preact",
+          "summary": "⚛️ Fast 3kB React alternative with the same modern API. Components & Virtual DOM.",
+          "sizeKB": 20584,
+          "stars": 39041
+        },
+        {
+          "id": 368917877,
+          "name": "QwikDev/qwik",
+          "summary": "Instant-loading web apps, without effort",
+          "sizeKB": 116201,
+          "stars": 22076
+        },
+        {
+          "id": 95797174,
+          "name": "lit/lit",
+          "summary": "Lit is a simple library for building fast, lightweight web components.",
+          "sizeKB": 62930,
+          "stars": 21909
+        },
+        {
+          "id": 255378816,
+          "name": "bigskysoftware/htmx",
+          "summary": "</> htmx - high power tools for HTML",
+          "sizeKB": 141512,
+          "stars": 49672
+        },
+        {
+          "id": 224663696,
+          "name": "alpinejs/alpine",
+          "summary": "A rugged, minimal framework for composing JavaScript behavior in your markup.",
+          "sizeKB": 9446,
+          "stars": 32063
+        }
+      ]
+    },
+    {
+      "id": "ui-components",
+      "title": "UI Components",
+      "repositories": [
+        {
+          "id": 585146387,
+          "name": "shadcn-ui/ui",
+          "summary": "Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own.",
+          "sizeKB": 76968,
+          "stars": 129997
+        },
+        {
+          "id": 23083156,
+          "name": "mui/material-ui",
+          "summary": "Material UI: Comprehensive React component library that implements Google's Material Design. Free forever.",
+          "sizeKB": 750845,
+          "stars": 99443
+        },
+        {
+          "id": 327628682,
+          "name": "mantinedev/mantine",
+          "summary": "A fully featured React components library",
+          "sizeKB": 385782,
+          "stars": 32076
+        },
+        {
+          "id": 34526884,
+          "name": "ant-design/ant-design",
+          "summary": "An enterprise-class UI design language and React UI library",
+          "sizeKB": 281794,
+          "stars": 100492
+        },
+        {
+          "id": 202890778,
+          "name": "chakra-ui/chakra-ui",
+          "summary": "Chakra UI is a component system for building SaaS products with speed ⚡️",
+          "sizeKB": 299209,
+          "stars": 40777
+        },
+        {
+          "id": 273499522,
+          "name": "radix-ui/primitives",
+          "summary": "Radix Primitives is an open-source UI component library for building high-quality, accessible design systems and web apps. Maintained by @workos.",
+          "sizeKB": 24222,
+          "stars": 19806
+        },
+        {
+          "id": 762289766,
+          "name": "mui/base-ui",
+          "summary": "Unstyled UI components for building accessible web apps and design systems. From the creators of Radix, Floating UI, and Material UI.",
+          "sizeKB": 52969,
+          "stars": 11577
+        },
+        {
+          "id": 106017343,
+          "name": "tailwindlabs/tailwindcss",
+          "summary": "A utility-first CSS framework for rapid UI development.",
+          "sizeKB": 114917,
+          "stars": 99142
+        },
+        {
+          "id": 67962648,
+          "name": "vuetifyjs/vuetify",
+          "summary": "🐉 Vue Component Framework",
+          "sizeKB": 102255,
+          "stars": 41046
+        },
+        {
+          "id": 49016322,
+          "name": "angular/components",
+          "summary": "Component infrastructure and Material Design components for Angular",
+          "sizeKB": 159257,
+          "stars": 25051
+        }
+      ]
+    },
+    {
+      "id": "full-stack-frameworks",
+      "title": "Full-Stack Frameworks",
+      "repositories": [
+        {
+          "id": 8514,
+          "name": "rails/rails",
+          "summary": "Ruby on Rails",
+          "sizeKB": 298625,
+          "stars": 59208
+        },
+        {
+          "id": 16072585,
+          "name": "phoenixframework/phoenix",
+          "summary": "Peace of mind from prototype to production",
+          "sizeKB": 26621,
+          "stars": 23315
+        },
+        {
+          "id": 70107786,
+          "name": "vercel/next.js",
+          "summary": "The React Framework",
+          "sizeKB": 2660883,
+          "stars": 143960
+        },
+        {
+          "id": 4164482,
+          "name": "django/django",
+          "summary": "The Web framework for perfectionists with deadlines.",
+          "sizeKB": 285380,
+          "stars": 91266
+        },
+        {
+          "id": 7548986,
+          "name": "laravel/framework",
+          "summary": "Laravel is a web application framework with expressive, elegant syntax.",
+          "sizeKB": 109660,
+          "stars": 35401
+        },
+        {
+          "id": 71995937,
+          "name": "nuxt/nuxt",
+          "summary": "The full-stack Vue framework.",
+          "sizeKB": 165202,
+          "stars": 61200
+        },
+        {
+          "id": 304344049,
+          "name": "sveltejs/kit",
+          "summary": "web development, streamlined",
+          "sizeKB": 47378,
+          "stars": 20939
+        },
+        {
+          "id": 348060227,
+          "name": "withastro/astro",
+          "summary": "The web framework for content-driven websites.",
+          "sizeKB": 246786,
+          "stars": 64515
+        },
+        {
+          "id": 19872456,
+          "name": "remix-run/react-router",
+          "summary": "Declarative routing for React",
+          "sizeKB": 48714,
+          "stars": 56662
+        },
+        {
+          "id": 165670309,
+          "name": "TanStack/router",
+          "summary": "🤖 A client-first, server-capable, fully type-safe router and full-stack framework for the web (React and more).",
+          "sizeKB": 147830,
+          "stars": 15456
+        }
+      ]
+    },
+    {
+      "id": "backend-and-api-frameworks",
+      "title": "Backend and API Frameworks",
+      "repositories": [
+        {
+          "id": 80945428,
+          "name": "nestjs/nest",
+          "summary": "A progressive TypeScript framework for Node.js backends: from a small API in one file to efficient, scalable, enterprise-grade systems 🚀",
+          "sizeKB": 496104,
+          "stars": 77303
+        },
+        {
+          "id": 160919119,
+          "name": "fastapi/fastapi",
+          "summary": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
+          "sizeKB": 59615,
+          "stars": 105253
+        },
+        {
+          "id": 237159,
+          "name": "expressjs/express",
+          "summary": "Fast, unopinionated, minimalist web framework for node.",
+          "sizeKB": 10064,
+          "stars": 69834
+        },
+        {
+          "id": 69495170,
+          "name": "fastify/fastify",
+          "summary": "Fast and low overhead web framework, for Node.js",
+          "sizeKB": 11246,
+          "stars": 37498
+        },
+        {
+          "id": 438384984,
+          "name": "honojs/hono",
+          "summary": "Web framework built on Web Standards",
+          "sizeKB": 10530,
+          "stars": 33323
+        },
+        {
+          "id": 596892,
+          "name": "pallets/flask",
+          "summary": "The Python micro framework for building web applications.",
+          "sizeKB": 12227,
+          "stars": 74728
+        },
+        {
+          "id": 20904437,
+          "name": "gin-gonic/gin",
+          "summary": "Gin is a high-performance HTTP web framework written in Go. It provides a Martini-like API but with significantly better performance—up to 40 times faster—thanks to httprouter. Gin is designed for building REST APIs, web applications, and microservices.",
+          "sizeKB": 10697,
+          "stars": 89702
+        },
+        {
+          "id": 372172254,
+          "name": "tokio-rs/axum",
+          "summary": "HTTP routing and request-handling library for Rust that focuses on ergonomics and modularity",
+          "sizeKB": 6551,
+          "stars": 28172
+        },
+        {
+          "id": 105379569,
+          "name": "actix/actix-web",
+          "summary": "Actix Web is a powerful, pragmatic, and extremely fast web framework for Rust.",
+          "sizeKB": 19542,
+          "stars": 25031
+        },
+        {
+          "id": 49910095,
+          "name": "vapor/vapor",
+          "summary": "💧 A server-side Swift HTTP web framework.",
+          "sizeKB": 19070,
+          "stars": 26229
+        }
+      ]
+    },
+    {
+      "id": "orms-and-data-access",
+      "title": "ORMs and Data Access",
+      "repositories": [
+        {
+          "id": 192925833,
+          "name": "prisma/orm",
+          "summary": "The Prisma ORM: write your application in TypeScript with human-readable queries instead of SQL. Host your database on Prisma Postgres and your app on Prisma Compute.",
+          "sizeKB": 339835,
+          "stars": 47823
+        },
+        {
+          "id": 379865325,
+          "name": "drizzle-team/drizzle-orm",
+          "summary": "ORM",
+          "sizeKB": 72233,
+          "stars": 36584
+        },
+        {
+          "id": 52773157,
+          "name": "typeorm/typeorm",
+          "summary": "TypeScript & JavaScript ORM for Node.js — supports PostgreSQL, MySQL, MariaDB, SQLite, SQL Server, Oracle, and more.",
+          "sizeKB": 42564,
+          "stars": 36686
+        },
+        {
+          "id": 341139727,
+          "name": "kysely-org/kysely",
+          "summary": "A type-safe TypeScript SQL query builder",
+          "sizeKB": 61855,
+          "stars": 14399
+        },
+        {
+          "id": 125342064,
+          "name": "mikro-orm/mikro-orm",
+          "summary": "TypeScript ORM for Node.js based on Data Mapper, Unit of Work and Identity Map patterns. Supports MongoDB, MySQL, MariaDB, MS SQL Server, PostgreSQL and SQLite/libSQL databases.",
+          "sizeKB": 111965,
+          "stars": 9285
+        },
+        {
+          "id": 41609775,
+          "name": "diesel-rs/diesel",
+          "summary": "A safe, extensible ORM and Query Builder for Rust",
+          "sizeKB": 220286,
+          "stars": 14298
+        },
+        {
+          "id": 337322967,
+          "name": "SeaQL/sea-orm",
+          "summary": "🐚 A powerful relational ORM for Rust",
+          "sizeKB": 21855,
+          "stars": 10012
+        },
+        {
+          "id": 230595891,
+          "name": "transact-rs/sqlx",
+          "summary": "🧰 The Rust SQL Toolkit. An async, pure Rust SQL crate featuring compile-time checked queries without a DSL. Supports PostgreSQL, MySQL, and SQLite.",
+          "sizeKB": 10399,
+          "stars": 17854
+        },
+        {
+          "id": 159271175,
+          "name": "sqlalchemy/sqlalchemy",
+          "summary": "The Database Toolkit for Python",
+          "sizeKB": 104474,
+          "stars": 12327
+        },
+        {
+          "id": 10649374,
+          "name": "elixir-ecto/ecto",
+          "summary": "A toolkit for data mapping and language integrated query.",
+          "sizeKB": 17097,
+          "stars": 6510
+        }
+      ]
+    },
+    {
+      "id": "databases",
+      "title": "Databases",
+      "repositories": [
+        {
+          "id": 927442,
+          "name": "postgres/postgres",
+          "summary": "Mirror of the official PostgreSQL GIT repository. Note that this is just a *mirror* - we don't work with pull requests on github. To contribute, please see https://wiki.postgresql.org/wiki/Submitting_a_Patch",
+          "sizeKB": 832157,
+          "stars": 23085
+        },
+        {
+          "id": 176278485,
+          "name": "sqlite/sqlite",
+          "summary": "Official Git mirror of the SQLite source tree",
+          "sizeKB": 605528,
+          "stars": 11258
+        },
+        {
+          "id": 156018,
+          "name": "redis/redis",
+          "summary": "For developers, who are building real-time data-driven applications, Redis is the preferred, fastest, and most feature-rich cache, data structure server, and document and vector query engine.",
+          "sizeKB": 223615,
+          "stars": 77965
+        },
+        {
+          "id": 775743011,
+          "name": "valkey-io/valkey",
+          "summary": "A flexible distributed key-value database that is optimized for caching and other realtime workloads.",
+          "sizeKB": 311908,
+          "stars": 28012
+        },
+        {
+          "id": 138754790,
+          "name": "duckdb/duckdb",
+          "summary": "DuckDB is a high-performance analytical database system",
+          "sizeKB": 609583,
+          "stars": 43751
+        },
+        {
+          "id": 683347556,
+          "name": "tursodatabase/turso",
+          "summary": "A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.",
+          "sizeKB": 318100,
+          "stars": 25445
+        },
+        {
+          "id": 436658287,
+          "name": "surrealdb/surrealdb",
+          "summary": "A scalable, distributed, collaborative, document-graph database, for the realtime web",
+          "sizeKB": 96185,
+          "stars": 33403
+        },
+        {
+          "id": 268163609,
+          "name": "qdrant/qdrant",
+          "summary": "Qdrant - High-performance, massive-scale Vector Database and Vector Search Engine for the next generation of AI. Also available in the cloud https://cloud.qdrant.io/",
+          "sizeKB": 79596,
+          "stars": 35888
+        },
+        {
+          "id": 254418044,
+          "name": "tigerbeetle/tigerbeetle",
+          "summary": "The financial transactions database designed for mission critical safety and performance.",
+          "sizeKB": 58867,
+          "stars": 17603
+        },
+        {
+          "id": 359952601,
+          "name": "pgvector/pgvector",
+          "summary": "Open-source vector similarity search for Postgres",
+          "sizeKB": 2540,
+          "stars": 23934
+        }
+      ]
+    },
+    {
+      "id": "developer-tools",
+      "title": "Developer Tools",
+      "repositories": [
+        {
+          "id": 36502,
+          "name": "git/git",
+          "summary": "Git Source Code Mirror - This is a publish-only repository but pull requests can be turned into patches to the mailing list via GitGitGadget (https://gitgitgadget.github.io/). Please follow Documentation/SubmittingPatches procedure for any of your improvements.",
+          "sizeKB": 327086,
+          "stars": 64629
+        },
+        {
+          "id": 322484700,
+          "name": "jj-vcs/jj",
+          "summary": "A Git-compatible VCS that is both simple and powerful",
+          "sizeKB": 236842,
+          "stars": 32760
+        },
+        {
+          "id": 136510559,
+          "name": "GitoxideLabs/gitoxide",
+          "summary": "A tasteful, lean, fast & safe pure Rust implementation of Git",
+          "sizeKB": 397621,
+          "stars": 12196
+        },
+        {
+          "id": 134017286,
+          "name": "jesseduffield/lazygit",
+          "summary": "simple terminal UI for git commands",
+          "sizeKB": 169863,
+          "stars": 84322
+        },
+        {
+          "id": 16408992,
+          "name": "neovim/neovim",
+          "summary": "Vim-fork focused on extensibility and usability",
+          "sizeKB": 409410,
+          "stars": 104262
+        },
+        {
+          "id": 340547520,
+          "name": "zed-industries/zed",
+          "summary": "Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.",
+          "sizeKB": 564191,
+          "stars": 96415
+        },
+        {
+          "id": 475553026,
+          "name": "ghostty-org/ghostty",
+          "summary": "👻 Ghostty is a fast, feature-rich, and cross-platform terminal emulator that uses platform-native UI and GPU acceleration.",
+          "sizeKB": 96688,
+          "stars": 64883
+        },
+        {
+          "id": 699532645,
+          "name": "astral-sh/uv",
+          "summary": "An extremely fast Python package and project manager, written in Rust.",
+          "sizeKB": 235012,
+          "stars": 93015
+        },
+        {
+          "id": 257485422,
+          "name": "vitejs/vite",
+          "summary": "Next generation frontend tooling. It's fast!",
+          "sizeKB": 78438,
+          "stars": 84420
+        },
+        {
+          "id": 53631945,
+          "name": "BurntSushi/ripgrep",
+          "summary": "ripgrep recursively searches directories for a regex pattern while respecting your gitignore",
+          "sizeKB": 6007,
+          "stars": 70790
+        }
+      ]
+    },
+    {
+      "id": "swift-and-apple",
+      "title": "Swift and Apple",
+      "repositories": [
+        {
+          "id": 993475914,
+          "name": "apple/container",
+          "summary": "A tool for creating and running Linux containers using lightweight virtual machines on a Mac. It is written in Swift, and optimized for Apple silicon.",
+          "sizeKB": 11875,
+          "stars": 52239
+        },
+        {
+          "id": 992765044,
+          "name": "apple/containerization",
+          "summary": "Containerization is a Swift package for running Linux containers on macOS.",
+          "sizeKB": 5966,
+          "stars": 9049
+        },
+        {
+          "id": 44840041,
+          "name": "swiftlang/swift-package-manager",
+          "summary": "The Package Manager for the Swift Programming Language",
+          "sizeKB": 43411,
+          "stars": 10262
+        },
+        {
+          "id": 143079594,
+          "name": "swiftlang/swift-syntax",
+          "summary": "A set of Swift libraries for parsing, inspecting, generating, and transforming Swift source code.",
+          "sizeKB": 31909,
+          "stars": 3728
+        },
+        {
+          "id": 580189446,
+          "name": "swiftlang/swift-testing",
+          "summary": "A modern, expressive testing package for Swift",
+          "sizeKB": 17156,
+          "stars": 2181
+        },
+        {
+          "id": 120498971,
+          "name": "apple/swift-nio",
+          "summary": "Event-driven network application framework for high performance protocol servers & clients, non-blocking.",
+          "sizeKB": 12874,
+          "stars": 8561
+        },
+        {
+          "id": 339202510,
+          "name": "apple/swift-collections",
+          "summary": "Commonly used data structures for Swift",
+          "sizeKB": 17596,
+          "stars": 4563
+        },
+        {
+          "id": 261039251,
+          "name": "pointfreeco/swift-composable-architecture",
+          "summary": "A library for building applications in a consistent and understandable way, with composition, testing, and ergonomics in mind.",
+          "sizeKB": 197142,
+          "stars": 15043
+        },
+        {
+          "id": 22458259,
+          "name": "Alamofire/Alamofire",
+          "summary": "Elegant HTTP Networking in Swift",
+          "sizeKB": 45922,
+          "stars": 42396
+        },
+        {
+          "id": 274782,
+          "name": "sparkle-project/Sparkle",
+          "summary": "A software update framework for macOS",
+          "sizeKB": 46231,
+          "stars": 10011
+        }
+      ]
+    },
+    {
+      "id": "infrastructure",
+      "title": "Infrastructure",
+      "repositories": [
+        {
+          "id": 20580498,
+          "name": "kubernetes/kubernetes",
+          "summary": "Production-Grade Container Scheduling and Management",
+          "sizeKB": 1568597,
+          "stars": 128912
+        },
+        {
+          "id": 7691631,
+          "name": "moby/moby",
+          "summary": "The Moby Project - a collaborative project for the container ecosystem to assemble container-based systems",
+          "sizeKB": 280209,
+          "stars": 72350
+        },
+        {
+          "id": 46089560,
+          "name": "containerd/containerd",
+          "summary": "An open and reliable container runtime",
+          "sizeKB": 145579,
+          "stars": 21560
+        },
+        {
+          "id": 17728164,
+          "name": "hashicorp/terraform",
+          "summary": "Terraform enables you to safely and predictably create, change, and improve infrastructure. It is a source-available tool that codifies APIs into declarative configuration files that can be shared amongst team members, treated as code, edited, reviewed, and versioned.",
+          "sizeKB": 363356,
+          "stars": 50500
+        },
+        {
+          "id": 679421146,
+          "name": "opentofu/opentofu",
+          "summary": "OpenTofu lets you declaratively manage your cloud infrastructure.",
+          "sizeKB": 291317,
+          "stars": 31084
+        },
+        {
+          "id": 29207621,
+          "name": "caddyserver/caddy",
+          "summary": "Fast and extensible multi-platform HTTP/1-2-3 web server with automatic HTTPS",
+          "sizeKB": 21890,
+          "stars": 79985
+        },
+        {
+          "id": 42408804,
+          "name": "traefik/traefik",
+          "summary": "The Cloud Native Application Proxy",
+          "sizeKB": 165799,
+          "stars": 65971
+        },
+        {
+          "id": 37912398,
+          "name": "nginx/nginx",
+          "summary": "The official NGINX Open Source repository.",
+          "sizeKB": 76953,
+          "stars": 34417
+        },
+        {
+          "id": 6838921,
+          "name": "prometheus/prometheus",
+          "summary": "The Prometheus monitoring system and time series database.",
+          "sizeKB": 299112,
+          "stars": 68187
+        },
+        {
+          "id": 586265895,
+          "name": "basecamp/kamal",
+          "summary": "Deploy web apps anywhere.",
+          "sizeKB": 3322,
+          "stars": 14792
+        }
+      ]
+    },
+    {
+      "id": "mobile-and-desktop-apps",
+      "title": "Mobile and Desktop Apps",
+      "repositories": [
+        {
+          "id": 31792824,
+          "name": "flutter/flutter",
+          "summary": "Flutter makes it easy and fast to build beautiful apps for mobile and beyond",
+          "sizeKB": 490847,
+          "stars": 181604
+        },
+        {
+          "id": 29028775,
+          "name": "react/react-native",
+          "summary": "A framework for building native applications using React",
+          "sizeKB": 1009849,
+          "stars": 127050
+        },
+        {
+          "id": 9384267,
+          "name": "electron/electron",
+          "summary": ":electron: Build cross-platform desktop apps with JavaScript, HTML, and CSS",
+          "sizeKB": 241191,
+          "stars": 124322
+        },
+        {
+          "id": 196701619,
+          "name": "tauri-apps/tauri",
+          "summary": "Build smaller, faster, and more secure desktop and mobile applications with a web frontend.",
+          "sizeKB": 116123,
+          "stars": 113555
+        },
+        {
+          "id": 111241370,
+          "name": "ionic-team/capacitor",
+          "summary": "Build cross-platform Native Progressive Web Apps for iOS, Android, and the Web ⚡️",
+          "sizeKB": 76826,
+          "stars": 17222
+        },
+        {
+          "id": 293498508,
+          "name": "JetBrains/compose-multiplatform",
+          "summary": "Compose Multiplatform, a modern UI framework for Kotlin that makes building performant and beautiful user interfaces easy and enjoyable.",
+          "sizeKB": 289937,
+          "stars": 19511
+        },
+        {
+          "id": 261124045,
+          "name": "slint-ui/slint",
+          "summary": "Slint is an open-source declarative GUI toolkit to build native user interfaces for Rust, C++, JavaScript, or Python apps.",
+          "sizeKB": 121746,
+          "stars": 24820
+        },
+        {
+          "id": 31492490,
+          "name": "NativeScript/NativeScript",
+          "summary": "⚡ Write Native with TypeScript ✨ Best of all worlds (TypeScript, Swift, Objective C, Kotlin, Java, Dart). Use what you love ❤️ Angular, React, Solid, Svelte, Vue with: iOS (UIKit, SwiftUI), Android (View, Jetpack Compose), Flutter and you name it compatible.",
+          "sizeKB": 208881,
+          "stars": 25709
+        },
+        {
+          "id": 161951219,
+          "name": "wailsapp/wails",
+          "summary": "Create beautiful applications using Go",
+          "sizeKB": 613284,
+          "stars": 37272
+        },
+        {
+          "id": 329782568,
+          "name": "DioxusLabs/dioxus",
+          "summary": "Fullstack app framework for web, desktop, and mobile.",
+          "sizeKB": 58236,
+          "stars": 40024
+        }
+      ]
+    },
+    {
+      "id": "long-histories",
+      "title": "Long Histories",
+      "repositories": [
+        {
+          "id": 569041,
+          "name": "curl/curl",
+          "summary": "A command line tool and library for transferring data with URL syntax, supporting DICT, FILE, FTP, FTPS, GOPHER, GOPHERS, HTTP, HTTPS, IMAP, IMAPS, LDAP, LDAPS, MQTT, MQTTS, POP3, POP3S, RTSP, SCP, SFTP, SMTP, SMTPS, TELNET, TFTP, WS and WSS. libcurl offers a myriad of powerful features",
+          "sizeKB": 153681,
+          "stars": 43820
+        },
+        {
+          "id": 40997482,
+          "name": "vim/vim",
+          "summary": "The official Vim repository",
+          "sizeKB": 247682,
+          "stars": 41406
+        },
+        {
+          "id": 1614410,
+          "name": "FFmpeg/FFmpeg",
+          "summary": "Mirror of https://git.ffmpeg.org/ffmpeg.git",
+          "sizeKB": 524721,
+          "stars": 68914
+        },
+        {
+          "id": 7634677,
+          "name": "openssl/openssl",
+          "summary": "General purpose TLS and crypto library",
+          "sizeKB": 383279,
+          "stars": 31632
+        },
+        {
+          "id": 205423,
+          "name": "apache/httpd",
+          "summary": "Apache HTTP Server",
+          "sizeKB": 401559,
+          "stars": 4064
+        },
+        {
+          "id": 1181927,
+          "name": "bitcoin/bitcoin",
+          "summary": "Bitcoin Core integration/staging tree",
+          "sizeKB": 334313,
+          "stars": 91123
+        },
+        {
+          "id": 167174,
+          "name": "jquery/jquery",
+          "summary": "jQuery JavaScript Library",
+          "sizeKB": 36942,
+          "stars": 60166
+        },
+        {
+          "id": 36836475,
+          "name": "tmux/tmux",
+          "summary": "tmux source code",
+          "sizeKB": 26836,
+          "stars": 50805
+        },
+        {
+          "id": 22711712,
+          "name": "emacs-mirror/emacs",
+          "summary": "Mirror of GNU Emacs",
+          "sizeKB": 1618532,
+          "stars": 5266
+        },
+        {
+          "id": 18408635,
+          "name": "chrislgarry/Apollo-11",
+          "summary": "Original Apollo 11 Guidance Computer (AGC) source code for the command and lunar modules.",
+          "sizeKB": 3331,
+          "stars": 77138
+        }
+      ]
+    }
+  ]
+}
